@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Print: one 16:9 page per slide, animations frozen at their print frame
+   (set by deck.js when the document is printed or loaded with ?print).
+   ========================================================================== */
+
+@page { size: 1280px 720px; margin: 0; }
+
+@media print {
+  html, body { background: var(--color-canvas); overflow: visible; height: auto; }
+  .deck { position: static; display: block; }
+  .stage { transform: none !important; width: auto; height: auto; }
+  .slide {
+    position: relative;
+    width: var(--stage-w);
+    height: var(--stage-h);
+    visibility: visible !important;
+    opacity: 1 !important;
+    transition: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .chrome, .progress, .overlay, .notes-panel, .anim__bar { display: none !important; }
+  .heat__cell, .reveal > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

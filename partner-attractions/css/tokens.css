@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Design tokens
+   A light palette: white canvas, light rounded cards, one blue accent, red
+   for failures. Slides and illustrations share it: the canvas animations read
+   these values through getComputedStyle (js/anim/engine.js, Deck.colors).
+   ========================================================================== */
+
+:root {
+  /* ---- Surfaces ---- */
+  --color-canvas: #ffffff;
+  --color-card: #f8f9fa;
+  --color-card-strong: #f1f3f4;
+  --color-token: #e8eaed;
+  --color-line: #dadce0;
+  --color-line-strong: #bdc1c6;
+  --color-dark: #3c4043;          /* the dark state box of the animations */
+
+  /* ---- Text ---- */
+  --color-ink: #202124;
+  --color-ink-soft: #5f6368;
+  --color-ink-muted: #9aa0a6;
+
+  /* ---- Accent and status ---- */
+  --color-accent: #a76f07;
+  --color-accent-soft: #fff3df;
+  --color-accent-light: #f3cb1b;  /* on the dark state box */
+  --color-ok: #188038;
+  --color-ok-soft: #e6f4ea;
+  --color-warn: #b06000;
+  --color-warn-soft: #fef7e0;
+  --color-bad: #d93025;
+  --color-bad-soft: #fce8e6;
+  --color-bad-light: #f28b82;     /* on the dark state box */
+  --color-focus: #a76f07;
+
+  /* ---- Typography: IBM Plex, vendored in fonts/plex ---- */
+  --font-body: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "DejaVu Sans Mono", monospace;
+
+  /* Sizes are in stage pixels: the stage is 1280 x 720 and scaled as a whole. */
+  --fs-hero: 52px;
+  --fs-title: 32px;
+  --fs-h3: 19px;
+  --fs-lead: 20px;
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-micro: 12px;
+
+  --lh-tight: 1.12;
+  --lh-snug: 1.3;
+  --lh-normal: 1.45;
+
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ---- Stage ---- */
+  --stage-w: 1280px;
+  --stage-h: 720px;
+  --margin-x: 60px;
+  --margin-top: 40px;
+  --footer-h: 48px;
+
+  --radius: 14px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
