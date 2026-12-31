@@ -38,6 +38,8 @@ window.Deck = window.Deck || {};
   const FOOTER = document.body.dataset.footer || "";
   const LOGO = document.body.dataset.logo || "";
   let current = -1;
+  // Phones: the slides are one scrolling page (the same condition is in css/deck.css).
+  const scrolling = window.matchMedia("(max-width: 900px), (max-height: 500px)");
 
   // ---- Icons: an inline sprite, so <svg><use href="#i-name"/></svg> works from file:// ----
   // Only the icons the page names are added: every href="#i-..." and every data-icon.
@@ -122,6 +124,7 @@ window.Deck = window.Deck || {};
 
   function goTo(index, { replace = true } = {}) {
     index = Math.max(0, Math.min(slides.length - 1, index));
+    if (scrolling.matches && (current >= 0 || index > 0)) slides[index].scrollIntoView();
     if (index === current) return;
     if (current >= 0) {
       slides[current].classList.remove("is-active");
@@ -160,6 +163,7 @@ window.Deck = window.Deck || {};
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key;
     if (k === "Escape") { closeOverlays(); return; }
+    if (scrolling.matches) return;
     if (toc.classList.contains("is-open") || help.classList.contains("is-open")) {
       if (k === "t" || k === "T" || k === "?") closeOverlays();
       return;
@@ -198,6 +202,7 @@ window.Deck = window.Deck || {};
     buildToc();
     fit();
     window.addEventListener("resize", fit);
+    scrolling.addEventListener("change", () => { if (scrolling.matches) slides[current].scrollIntoView(); else window.scrollTo(0, 0); });
     document.addEventListener("keydown", onKey);
     window.addEventListener("hashchange", () => goTo(fromHash(), { replace: false }));
     window.addEventListener("beforeprint", enterPrint);
